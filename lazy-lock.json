@@ -1,0 +1,6 @@
+{
+  "lazy.nvim": { "branch": "main", "commit": "85c7ff3711b730b4030d03144f6db6375044ae82" },
+  "lualine.nvim": { "branch": "master", "commit": "221ce6b2d999187044529f49da6554a92f740a96" },
+  "nvim-web-devicons": { "branch": "master", "commit": "75fe5a7f3097cc31acefe72d8da20edafd6e4ce5" },
+  "tokyonight.nvim": { "branch": "main", "commit": "d22bc9dfa46761758f9e6a92cec6b490a78f49f8" }
+}
