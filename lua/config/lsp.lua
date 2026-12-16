@@ -1,37 +1,28 @@
--- Lua Language Server
-vim.lsp.config("lua_ls", {
+local M = {}
+
+function M.setup(mason_opts)
+  require("mason-lspconfig").setup(mason_opts)
+
+  vim.lsp.config("lua_ls", {
     capabilities = require("blink.cmp").get_lsp_capabilities(),
-
     settings = {
-        Lua = {
-            runtime = {
-                version = "LuaJIT",
-            },
-
-            diagnostics = {
-                globals = { "vim" },
-            },
-
-            workspace = {
-                checkThirdParty = false,
-            },
-
-            telemetry = {
-                enable = false,
-            },
-	    hint = {
-		enable = true,
-	    },
+      Lua = {
+        runtime = { version = "LuaJIT" },
+        diagnostics = { globals = { "vim" } },
+        workspace = {
+          checkThirdParty = false,
+          library = { vim.env.VIMRUNTIME },
         },
+      },
     },
-})
+  })
 
-vim.lsp.enable("lua_ls")
-
--- Diagnostics
-vim.diagnostic.config({
+  vim.diagnostic.config({
     virtual_text = true,
     signs = true,
     underline = true,
     severity_sort = true,
-})
+  })
+end
+
+return M

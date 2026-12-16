@@ -1,6 +1,5 @@
 require("config.options")
 require("config.lazy")
-require("config.lsp")
 
 vim.opt.number = true
 vim.opt.relativenumber = true

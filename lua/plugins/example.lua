@@ -19,21 +19,6 @@ return {
     end,
   },
   {
-    "mason-org/mason.nvim",
-    opts = {}, -- Equivalente a chamar require("mason").setup()
-  },
-  {
-    "mason-org/mason-lspconfig.nvim",
-    dependencies = {
-      "mason-org/mason.nvim",
-      "neovim/nvim-lspconfig",
-    },
-    opts = {
-      -- Lista de LSPs para instalar automaticamente
-      ensure_installed = { "lua_ls" },
-    },
-  },
-  {
         "saghen/blink.cmp",
         version = "1.*",
 
