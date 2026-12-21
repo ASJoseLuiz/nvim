@@ -1,4 +1,6 @@
 indent_type = "Spaces"
 indent_width = 4
 column_width = 120
-quote_style = "AutoPreferDouble"
+quote_style = "AutoPreferSingle"
+call_parentheses = "Input"
+line_endings = "Unix"
