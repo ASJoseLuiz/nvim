@@ -15,8 +15,12 @@ return {
             },
             filesystem = {
                 filtered_items = {
-                    visible = true,
-                    hide_gitignore = false,
+                    show_hidden_count = false,
+                    visible = false,
+                    hide_dotfiles = false,
+                    hide_by_name = {
+                        '.git',
+                    },
                 },
             },
             default_component_configs = {
