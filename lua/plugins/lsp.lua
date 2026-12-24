@@ -13,7 +13,7 @@ return {
                         'ts_ls',
                         'html',
                         'cssls',
-                        'pyright',
+                        'basedpyright',
 
                         'stylua',
                         'prettier',

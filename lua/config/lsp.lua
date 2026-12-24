@@ -18,6 +18,18 @@ function M.setup(mason_opts)
         },
     })
 
+    vim.lsp.config('basedpyright', {
+        settings = {
+            basedpyright = {
+                analysis = {
+                    typeCheckingMode = 'standard',
+                    autoImportCompletions = true,
+                    diagnosticMode = 'openFilesOnly',
+                },
+            },
+        },
+    })
+
     vim.lsp.config('rust_analyzer', {
         settings = {
             ['rust-analyzer'] = {
