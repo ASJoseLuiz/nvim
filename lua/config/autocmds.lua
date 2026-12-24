@@ -24,11 +24,15 @@ local function set_custom_hl()
         fg = '#c4746e',
     })
 
+    vim.api.nvim_set_hl(0, 'SpecialKey', {
+        bg = 'NONE',
+    })
+
     vim.api.nvim_set_hl(0, 'BlinkCmpMenu', { link = 'NormalFloat' })
     vim.api.nvim_set_hl(0, 'BlinkCmpMenuBorder', { link = 'FloatBorder' })
     vim.api.nvim_set_hl(0, 'BlinkCmpDoc', { link = 'NormalFloat' })
     vim.api.nvim_set_hl(0, 'BlinkCmpDocBorder', { link = 'FloatBorder' })
-    vim.api.nvim_set_hl(0, 'BlinkCmpMenuSelection', { fg = fg, bg = 'NONE', bold = true })
+    vim.api.nvim_set_hl(0, 'BlinkCmpMenuSelection', { fg = fg, bg = get_hl('Visual').bg, bold = false })
 
     vim.api.nvim_set_hl(0, 'NeoTreeDirectoryIcon', { fg = gray })
     vim.api.nvim_set_hl(0, 'NeoTreeDirectoryName', { fg = gray })
@@ -70,13 +74,45 @@ local function set_custom_hl()
     end
 end
 
+local colorscheme_file = vim.fn.stdpath('state') .. '/colorscheme'
+local default_colorscheme = 'kanagawa-dragon'
+
+local function read_colorscheme()
+    if vim.fn.filereadable(colorscheme_file) == 0 then
+        return default_colorscheme
+    end
+
+    local name = vim.fn.readfile(colorscheme_file)[1]
+    if name and name ~= '' then
+        return name
+    end
+
+    return default_colorscheme
+end
+
+local function colorscheme_picker_open()
+    local ok, pickers = pcall(function()
+        return require('snacks').picker.get({ source = 'colorschemes' })
+    end)
+
+    return ok and pickers and #pickers > 0
+end
+
 local augroup = vim.api.nvim_create_augroup('CustomHighlights', {
     clear = true,
 })
 
 vim.api.nvim_create_autocmd('ColorScheme', {
     group = augroup,
-    callback = set_custom_hl,
+    callback = function(ev)
+        set_custom_hl()
+
+        if colorscheme_picker_open() then
+            return
+        end
+
+        vim.fn.writefile({ ev.match }, colorscheme_file)
+    end,
 })
 
 vim.api.nvim_create_autocmd('FileType', {
@@ -86,5 +122,10 @@ vim.api.nvim_create_autocmd('FileType', {
         vim.b.miniindentscope_disable = true
     end,
 })
+
+local colorscheme = read_colorscheme()
+if not pcall(vim.cmd.colorscheme, colorscheme) then
+    vim.cmd.colorscheme(default_colorscheme)
+end
 
 set_custom_hl()

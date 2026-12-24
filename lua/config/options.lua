@@ -1,7 +1,7 @@
 vim.opt.encoding = 'utf-8'
 
 vim.opt.laststatus = 3
-
+vim.o.fillchars = 'eob: '
 vim.opt.expandtab = true
 vim.opt.shiftwidth = 4
 vim.opt.tabstop = 4

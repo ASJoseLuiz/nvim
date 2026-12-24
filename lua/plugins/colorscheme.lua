@@ -16,7 +16,6 @@ return {
                     }
                 end,
             })
-            vim.cmd.colorscheme('kanagawa-dragon')
         end,
     },
 
@@ -50,11 +49,27 @@ return {
                 comment_italics = true,
                 background_set = false,
             })
-            vim.cmd.colorscheme('neosolarized')
         end,
 
         dependencies = {
             'tjdevries/colorbuddy.nvim',
         },
+    },
+    {
+        'sainnhe/everforest',
+        lazy = true,
+        priority = 1000,
+        init = function()
+            vim.g.everforest_background = 'hard'
+            vim.g.everforest_transparent_background = 2
+            vim.g.everforest_enable_italic = true
+            vim.g.everforest_disable_italic_comment = true
+            vim.g.everforest_ui_contrast = 'high'
+            vim.g.everforest_sign_column_background = 'none'
+            vim.g.everforest_float_style = 'bright'
+            vim.g.everforest_pmenu_style = 'bright'
+            vim.g.everforest_show_eob = 0
+            vim.g.everforest_better_performance = 1
+        end,
     },
 }

@@ -6,7 +6,7 @@ return {
             'neovim/nvim-lspconfig',
             'saghen/blink.cmp',
             {
-                'WhoIsSethDaniel/mason-tool-installer.nvim',
+                'whoissethdaniel/mason-tool-installer.nvim',
                 opts = {
                     ensure_installed = {
                         'lua_ls',
