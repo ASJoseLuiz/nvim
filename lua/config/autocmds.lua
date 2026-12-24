@@ -55,22 +55,32 @@ local function set_custom_hl()
     })
 
     for _, group in ipairs({
+        'Normal',
+        'NormalNC',
         'NormalFloat',
         'FloatBorder',
         'FloatTitle',
+        'SignColumn',
+        'WinBar',
+        'WinBarNC',
+        'CursorLine',
+        'CursorLineNr',
+        'CursorLineSign',
+        'CursorLineFold',
     }) do
         local current = get_hl(group)
+        if not vim.tbl_isempty(current) then
+            ---@type vim.api.keyset.highlight
+            local hl = {}
 
-        ---@type vim.api.keyset.highlight
-        local hl = {}
+            for key, value in pairs(current) do
+                hl[key] = value
+            end
 
-        for key, value in pairs(current) do
-            hl[key] = value
+            hl.bg = 'NONE'
+
+            vim.api.nvim_set_hl(0, group, hl)
         end
-
-        hl.bg = 'NONE'
-
-        vim.api.nvim_set_hl(0, group, hl)
     end
 end
 
@@ -117,9 +127,25 @@ vim.api.nvim_create_autocmd('ColorScheme', {
 
 vim.api.nvim_create_autocmd('FileType', {
     group = augroup,
-    pattern = { 'help', 'lazy', 'mason', 'neo-tree' },
+    pattern = { 'help', 'lazy', 'mason', 'neo-tree', 'gitsigns-blame' },
     callback = function()
         vim.b.miniindentscope_disable = true
+    end,
+})
+
+-- Gitsigns blame: vsplit uses Normal + CursorLine on synced rows (opaque bg by default)
+vim.api.nvim_create_autocmd('FileType', {
+    group = augroup,
+    pattern = 'gitsigns-blame',
+    callback = function()
+        vim.wo.winhighlight = table.concat({
+            'Normal:Normal',
+            'NormalNC:Normal',
+            'WinBar:WinBar',
+            'WinBarNC:WinBarNC',
+            'CursorLine:CursorLine',
+            'SignColumn:SignColumn',
+        }, ',')
     end,
 })
 

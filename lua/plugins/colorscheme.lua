@@ -13,6 +13,9 @@ return {
                         FloatTitle = { bg = 'none' },
                         LineNr = { fg = '#727169', bg = 'none' },
                         CursorLineNr = { fg = '#C8C093', bold = true, bg = 'none' },
+                        CursorLine = { bg = 'none' },
+                        WinBar = { bg = 'none' },
+                        WinBarNC = { bg = 'none' },
                     }
                 end,
             })
@@ -30,6 +33,9 @@ return {
                 return {
                     LineNr = { bg = 'none' },
                     SignColumn = { bg = 'none' },
+                    CursorLine = { bg = 'none' },
+                    WinBar = { bg = 'none' },
+                    WinBarNC = { bg = 'none' },
                 }
             end,
         },

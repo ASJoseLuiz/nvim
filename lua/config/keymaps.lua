@@ -5,3 +5,12 @@
 vim.keymap.set('n', '<leader>e', '<cmd>Neotree toggle<cr>', {
     desc = 'Toggle neo-tree',
 })
+
+-- gitsigs keymap
+vim.keymap.set('n', '<leader>gb', '<cmd>Gitsigns toggle_current_line_blame<cr>', {
+    desc = 'Git: toggle blame na linha atual',
+})
+
+vim.keymap.set('n', '<leader>gf', '<cmd>Gitsigns blame<cr>', {
+    desc = 'Git: blame do arquivo',
+})
