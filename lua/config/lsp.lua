@@ -1,4 +1,5 @@
 local M = {}
+local js_toolchain = require('config.js_toolchain')
 
 function M.setup(mason_opts)
     vim.lsp.config('*', {
@@ -28,6 +29,48 @@ function M.setup(mason_opts)
                 },
             },
         },
+    })
+
+    vim.lsp.config('eslint', {
+        root_dir = js_toolchain.eslint_root_dir,
+        settings = {
+            format = false,
+            validate = 'on',
+            run = 'onType',
+        },
+    })
+
+    vim.lsp.config('biome', {
+        root_dir = js_toolchain.biome_root_dir,
+    })
+
+    vim.lsp.config('ts_ls', {
+        init_options = { hostInfo = 'neovim' },
+        before_init = function(params, config)
+            local root = config.root_dir
+            if not root then
+                local uri = params.rootUri
+                if type(uri) == 'string' then
+                    root = vim.uri.to_fname(uri)
+                end
+            end
+            if not root then
+                return
+            end
+            local opts = params.initializationOptions or {}
+            params.initializationOptions = opts
+            for _, rel in ipairs({
+                'node_modules/typescript/lib/tsserver.js',
+                'node_modules/@typescript/old/lib/tsserver.js',
+            }) do
+                local path = vim.fs.joinpath(root, rel)
+                if vim.fn.filereadable(path) == 1 then
+                    opts.tsserver = { path = path }
+                    params.initializationOptions = opts
+                    return
+                end
+            end
+        end,
     })
 
     vim.lsp.config('rust_analyzer', {
@@ -76,6 +119,12 @@ function M.setup(mason_opts)
         signs = true,
         underline = true,
         severity_sort = true,
+        float = {
+            border = 'rounded',
+            source = 'if_many',
+            wrap = true,
+            max_width = 80,
+        },
     })
 end
 

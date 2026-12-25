@@ -1,3 +1,5 @@
+local js_toolchain = require('config.js_toolchain')
+
 return {
 
     {
@@ -7,12 +9,12 @@ return {
         opts = {
             formatters_by_ft = {
                 lua = { 'stylua' },
-                javascript = { 'prettier' },
-                typescript = { 'prettier' },
-                javascriptreact = { 'prettier' },
-                typescriptreact = { 'prettier' },
-                html = { 'prettier' },
-                css = { 'prettier' },
+                javascript = js_toolchain.js_formatters,
+                typescript = js_toolchain.js_formatters,
+                javascriptreact = js_toolchain.js_formatters,
+                typescriptreact = js_toolchain.js_formatters,
+                html = js_toolchain.web_formatters,
+                css = js_toolchain.web_formatters,
                 python = { 'ruff_format' },
                 rust = { 'rustfmt' },
             },
