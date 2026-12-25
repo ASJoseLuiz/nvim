@@ -66,14 +66,14 @@ return {
         lazy = true,
         priority = 1000,
         init = function()
-            vim.g.everforest_background = 'hard'
+            vim.g.everforest_background = 'soft'
             vim.g.everforest_transparent_background = 2
             vim.g.everforest_enable_italic = true
-            vim.g.everforest_disable_italic_comment = true
-            vim.g.everforest_ui_contrast = 'high'
+            vim.g.everforest_disable_italic_comment = false
+            vim.g.everforest_ui_contrast = 'low'
             vim.g.everforest_sign_column_background = 'none'
-            vim.g.everforest_float_style = 'bright'
-            vim.g.everforest_pmenu_style = 'bright'
+            vim.g.everforest_float_style = 'dim'
+            vim.g.everforest_pmenu_style = 'dim'
             vim.g.everforest_show_eob = 0
             vim.g.everforest_better_performance = 1
         end,
