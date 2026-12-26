@@ -23,29 +23,6 @@ return {
     },
 
     {
-        'masisz/wisteria.nvim',
-        name = 'wisteria',
-        lazy = true,
-        opts = {
-            style = 'dark',
-            transparent = true,
-            overrides = function()
-                return {
-                    LineNr = { bg = 'none' },
-                    SignColumn = { bg = 'none' },
-                    CursorLine = { bg = 'none' },
-                    WinBar = { bg = 'none' },
-                    WinBarNC = { bg = 'none' },
-                }
-            end,
-        },
-
-        config = function(_, opts)
-            require('wisteria').setup(opts)
-        end,
-    },
-
-    {
 
         'svrana/neosolarized.nvim',
         lazy = true,
@@ -76,6 +53,29 @@ return {
             vim.g.everforest_pmenu_style = 'bright'
             vim.g.everforest_show_eob = 0
             vim.g.everforest_better_performance = 1
+        end,
+    },
+
+    {
+        'ptdewey/darkearth-nvim',
+        lazy = true,
+        priority = 1000,
+    },
+    {
+        'folke/tokyonight.nvim',
+        lazy = false,
+        priority = 1000,
+        opts = {
+            style = 'night', -- op‡äes: "storm", "moon", "night", "day"
+            transparent = true,
+            styles = {
+                sidebars = 'transparent',
+                floats = 'transparent',
+            },
+        },
+        config = function(_, opts)
+            require('tokyonight').setup(opts)
+            vim.cmd.colorscheme('tokyonight')
         end,
     },
 }

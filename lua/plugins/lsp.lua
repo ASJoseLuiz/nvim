@@ -15,6 +15,7 @@ return {
                         'eslint',
                         'html',
                         'cssls',
+                        'tailwindcss',
                         'basedpyright',
 
                         'stylua',

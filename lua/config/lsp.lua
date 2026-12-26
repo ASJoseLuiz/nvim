@@ -44,6 +44,41 @@ function M.setup(mason_opts)
         root_dir = js_toolchain.biome_root_dir,
     })
 
+    vim.lsp.config('html', {
+        settings = {
+            html = {
+                format = {
+                    enable = false,
+                },
+            },
+        },
+    })
+
+    vim.lsp.config('cssls', {
+        settings = {
+            css = {
+                validate = true,
+                lint = {
+                    unknownAtRules = 'ignore',
+                },
+            },
+        },
+    })
+
+    vim.lsp.config('tailwindcss', {
+        settings = {
+            tailwindCSS = {
+                includeLanguages = {
+                    html = 'html',
+                    css = 'css',
+                    javascript = 'javascript',
+                    typescript = 'typescript',
+                },
+                classAttributes = { 'class', 'className', 'ngClass' },
+            },
+        },
+    })
+
     vim.lsp.config('ts_ls', {
         init_options = { hostInfo = 'neovim' },
         before_init = function(params, config)
