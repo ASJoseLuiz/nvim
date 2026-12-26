@@ -64,7 +64,6 @@ function M.setup(mason_opts)
             },
         },
     })
-
     vim.lsp.config('tailwindcss', {
         settings = {
             tailwindCSS = {
@@ -136,6 +135,27 @@ function M.setup(mason_opts)
     require('mason-lspconfig').setup(mason_opts)
 
     vim.lsp.enable('rust_analyzer')
+
+    vim.api.nvim_create_autocmd('LspAttach', {
+        callback = function(args)
+            local client = vim.lsp.get_client_by_id(args.data.client_id)
+
+            if client and client.name == 'rust_analyzer' and client:supports_method('textDocument/inlayHint') then
+                vim.lsp.inlay_hint.enable(true, {
+                    bufnr = args.buf,
+                })
+            end
+
+            if client and client.name == 'ts_ls' then
+                vim.api.nvim_create_autocmd('BufWritePre', {
+                    buffer = args.buf,
+                    callback = function()
+                        js_toolchain.organize_imports_ts(args.buf)
+                    end,
+                })
+            end
+        end,
+    })
 
     vim.api.nvim_create_autocmd('LspAttach', {
         callback = function(args)

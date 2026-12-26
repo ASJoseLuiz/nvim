@@ -15,7 +15,7 @@ return {
                 typescriptreact = js_toolchain.js_formatters,
                 html = js_toolchain.web_formatters,
                 css = js_toolchain.web_formatters,
-                python = { 'ruff_format' },
+                python = { 'ruff_format', 'ruff_organize_imports' },
                 rust = { 'rustfmt' },
             },
             format_on_save = {

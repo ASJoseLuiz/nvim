@@ -80,12 +80,28 @@ function M.js_formatters(bufnr)
     if M.mode(bufnr) == 'eslint_prettier' then
         return { 'prettier' }
     end
-    return { 'biome' }
+    return { 'biome-check' }
 end
 
 function M.web_formatters(bufnr)
     return M.js_formatters(bufnr)
 end
 
-return M
+function M.organize_imports_ts(bufnr)
+    if M.mode(bufnr) ~= 'eslint_prettier' then
+        return
+    end
 
+    local clients = vim.lsp.get_clients({ bufnr = bufnr, name = 'ts_ls' })
+    local client = clients[1]
+    if not client then
+        return
+    end
+
+    client:request_sync('workspace/executeCommand', {
+        command = '_typescript.organizeImports',
+        arguments = { vim.api.nvim_buf_get_name(bufnr) },
+    }, 1000, bufnr)
+end
+
+return M
