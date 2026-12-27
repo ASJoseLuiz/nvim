@@ -5,6 +5,22 @@ local function get_hl(name)
     })
 end
 
+local function remove_bold(group)
+    local current = get_hl(group)
+    if not vim.tbl_isempty(current) then
+        ---@type vim.api.keyset.highlight
+        local hl = {}
+
+        for key, value in pairs(current) do
+            hl[key] = value
+        end
+
+        hl.bold = nil
+
+        vim.api.nvim_set_hl(0, group, hl)
+    end
+end
+
 local function set_custom_hl()
     local normal = get_hl('Normal')
     local comment = get_hl('Comment')
@@ -81,6 +97,21 @@ local function set_custom_hl()
 
             vim.api.nvim_set_hl(0, group, hl)
         end
+    end
+
+    if vim.g.colors_name == 'retrobox' then
+        for _, group in ipairs({
+            'Function',
+            '@function',
+            '@function.builtin',
+            '@function.call',
+            '@function.macro',
+            '@function.method',
+            '@function.method.call',
+        }) do
+            remove_bold(group)
+        end
+        vim.api.nvim_set_hl(0, 'SnacksPickerDir', { fg = gray })
     end
 end
 
