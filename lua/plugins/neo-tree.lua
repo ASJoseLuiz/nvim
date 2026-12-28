@@ -18,8 +18,10 @@ return {
                     show_hidden_count = false,
                     visible = false,
                     hide_dotfiles = false,
+                    hide_gitignored = false,
                     hide_by_name = {
                         '.git',
+                        'node_modules',
                     },
                 },
             },
